@@ -1,6 +1,6 @@
 # claude-dotfiles
 
-My Claude Code environment, exported by [claude-workflow-kit](https://github.com/cwaku/claude-workflow-kit)'s `export-setup.sh`: plugin declarations, personal skills, and the global `CLAUDE.md` that makes the workflow instruction-strength in every session.
+My Claude Code environment, exported by [belay](https://github.com/cwaku/belay)'s `export-setup.sh`: plugin declarations, personal skills, and the global `CLAUDE.md` that makes the workflow instruction-strength in every session.
 
 ## What's here
 
@@ -12,8 +12,8 @@ Pure config, no vendored skills — machine-managed skills (like Omarchy's deskt
 ## Setting up a new machine
 
 ```bash
-git clone https://github.com/cwaku/claude-workflow-kit.git
-cd claude-workflow-kit && ./install.sh          # the workflow itself
+git clone https://github.com/cwaku/belay.git
+cd belay && ./install.sh                        # rope up
 
 git clone https://github.com/cwaku/claude-dotfiles.git ~/claude-dotfiles
 ./scripts/import-setup.sh --from ~/claude-dotfiles   # interactive picker
@@ -27,4 +27,4 @@ The importer prompts per plugin and skill (recommended ones default to yes, the 
 ## Notes
 
 - Plugin *data* doesn't live here — claude-mem's memory database and per-project memory stay on each machine.
-- Refresh this repo after changing your setup: run `export-setup.sh` in workflow-kit, copy `my-setup/`'s contents here, commit.
+- Refresh this repo after changing your setup: run `EXPORT_SKIP="omarchy" ./scripts/export-setup.sh` in [Belay](https://github.com/cwaku/belay), copy `my-setup/`'s contents here, commit.

@@ -4,4 +4,4 @@
 - T1 projects: `codex-plan-review` before dispatching plan work; `codex-gate-review` at phase gates and L4 tasks before the human-confirmed merge. T3 (coursework/throwaway) projects skip Codex entirely.
 - After each completed task wave and before ending long sessions, run `handoff-checkpoint`.
 - Review loops are capped at 2 revision cycles; after that, present both positions to me and I decide.
-- Source of truth for these skills: https://github.com/cwaku/claude-workflow-kit (edit there, re-sync with install.sh).
+- Source of truth for these skills: https://github.com/cwaku/belay (edit there, re-sync with install.sh).

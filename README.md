@@ -5,8 +5,9 @@ My Claude Code environment, exported by [claude-workflow-kit](https://github.com
 ## What's here
 
 - **`plugins.json`** — enabled plugins and the marketplaces they come from. The workflow-paired trio (`superpowers`, `claude-mem`, `code-review`) is what the kit's importer marks as recommended; the rest are my taste.
-- **`skills/`** — personal skills that aren't part of any plugin (currently `omarchy`, for Hyprland/Omarchy desktop config on my Linux machines).
 - **`CLAUDE.md`** — the global standing instruction: route every subagent dispatch through `task-router`, Codex review gates on T1 projects, checkpoints per task wave, 2-cycle review caps.
+
+Pure config, no vendored skills — machine-managed skills (like Omarchy's desktop-config skill, which the distro installs itself) are excluded via `EXPORT_SKIP="omarchy"` when re-exporting.
 
 ## Setting up a new machine
 

@@ -6,6 +6,7 @@ My Claude Code environment, exported by [belay](https://github.com/cwaku/belay)'
 
 - **`plugins.json`** — enabled plugins and the marketplaces they come from. The workflow-paired trio (`superpowers`, `claude-mem`, `code-review`) is what the kit's importer marks as recommended; the rest are my taste.
 - **`CLAUDE.md`** — the global standing instruction: route every subagent dispatch through `task-router`, Codex review gates on T1 projects, checkpoints per task wave, 2-cycle review caps.
+- **`hooks/`** and **`hooks.json`**: my own hook scripts from `~/.claude/hooks/` and the `settings.json` entries that run them. The humanizer hooks need the humanizer skill synced on the machine, plus `jq` and `python3`.
 
 Pure config, no vendored skills — machine-managed skills (like Omarchy's desktop-config skill, which the distro installs itself) are excluded via `EXPORT_SKIP="omarchy"` when re-exporting.
 

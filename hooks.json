@@ -1,0 +1,105 @@
+{
+  "PostToolUse": [
+    {
+      "matcher": "Edit|Write",
+      "hooks": [
+        {
+          "type": "command",
+          "command": "~/.claude/hooks/humanizer-check.sh"
+        },
+        {
+          "type": "command",
+          "command": "~/.claude/hooks/lint-after-edit.sh"
+        }
+      ]
+    }
+  ],
+  "PreToolUse": [
+    {
+      "matcher": "Bash",
+      "hooks": [
+        {
+          "type": "command",
+          "if": "Bash(git commit *)",
+          "command": "~/.claude/hooks/humanizer-check.sh"
+        },
+        {
+          "type": "command",
+          "if": "Bash(gh pr *)",
+          "command": "~/.claude/hooks/humanizer-check.sh"
+        }
+      ]
+    },
+    {
+      "matcher": "mcp__claude_ai_Atlassian_MCP__(addOrEditJiraIssueComment|createJiraIssue|editJiraIssue|createConfluenceContent|updateConfluenceContent)",
+      "hooks": [
+        {
+          "type": "command",
+          "command": "~/.claude/hooks/humanizer-check.sh"
+        }
+      ]
+    },
+    {
+      "matcher": "mcp__claude_ai_Gmail__(create_draft|update_draft|send_message|reply|forward)|mcp__claude_ai_Claude_Docs__(batch|update|create)|mcp__claude_ai_Google_Drive__(create_file|update_file)|mcp__claude_ai_Atlassian_MCP__executeWrite",
+      "hooks": [
+        {
+          "type": "command",
+          "command": "~/.claude/hooks/humanizer-check.sh"
+        }
+      ]
+    }
+  ],
+  "SessionStart": [
+    {
+      "hooks": [
+        {
+          "type": "command",
+          "command": "~/.claude/hooks/codex-sync-model.sh"
+        }
+      ]
+    },
+    {
+      "matcher": "startup|clear|compact",
+      "hooks": [
+        {
+          "type": "command",
+          "command": "~/.claude/hooks/humanizer-inject.sh 1"
+        },
+        {
+          "type": "command",
+          "command": "~/.claude/hooks/humanizer-inject.sh 2"
+        },
+        {
+          "type": "command",
+          "command": "~/.claude/hooks/humanizer-inject.sh 3"
+        },
+        {
+          "type": "command",
+          "command": "~/.claude/hooks/humanizer-inject.sh 4"
+        }
+      ]
+    }
+  ],
+  "SubagentStart": [
+    {
+      "hooks": [
+        {
+          "type": "command",
+          "command": "~/.claude/hooks/humanizer-inject.sh 1"
+        },
+        {
+          "type": "command",
+          "command": "~/.claude/hooks/humanizer-inject.sh 2"
+        },
+        {
+          "type": "command",
+          "command": "~/.claude/hooks/humanizer-inject.sh 3"
+        },
+        {
+          "type": "command",
+          "command": "~/.claude/hooks/humanizer-inject.sh 4"
+        }
+      ]
+    }
+  ]
+}

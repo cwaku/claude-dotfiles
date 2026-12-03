@@ -18,10 +18,13 @@ cur=$(awk '/^\[/{exit} /^model[ \t]*=/{gsub(/^model[ \t]*=[ \t]*"|"[ \t]*$/,"");
 [ "$cur" = "$new" ] && exit 0
 
 tmp=$(mktemp "${cfg}.XXXXXX") || exit 0
+# Copy first so the new file starts with the config's mode. The config can
+# hold keys, and chmod --reference is GNU only, so it fails on macOS.
+cp -p "$cfg" "$tmp" || { rm -f "$tmp"; exit 0; }
 awk -v new="$new" '
   !done && /^\[/            { print "model = \"" new "\""; done=1 }
   !done && /^model[ \t]*=/  { print "model = \"" new "\""; done=1; next }
   { print }
   END { if (!done) print "model = \"" new "\"" }
-' "$cfg" > "$tmp" && chmod --reference="$cfg" "$tmp" && mv "$tmp" "$cfg" || rm -f "$tmp"
+' "$cfg" > "$tmp" && mv "$tmp" "$cfg" || rm -f "$tmp"
 exit 0

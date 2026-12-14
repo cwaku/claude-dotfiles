@@ -16,12 +16,6 @@
     "stitch-utilities@google-labs-code-stitch-skills": true
   },
   "extraKnownMarketplaces": {
-    "thedotmack": {
-      "source": {
-        "source": "github",
-        "repo": "thedotmack/claude-mem"
-      }
-    },
     "impeccable": {
       "source": {
         "source": "github",

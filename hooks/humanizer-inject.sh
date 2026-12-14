@@ -25,7 +25,8 @@ case "$cwd" in */.claude-mem|*/.claude-mem/*) exit 0 ;; esac
 # goes back to the orchestrator and no further.
 case "$agent" in Explore|web-fetch|statusline-setup|claude-code-guide) exit 0 ;; esac
 
-skill=$(ls "$HOME"/.claude/skills/synced/*/humanizer/SKILL.md 2>/dev/null | head -n1)
+dir=$("$(dirname "${BASH_SOURCE[0]}")/humanizer-dir.sh")
+skill=${dir:+$dir/SKILL.md}
 if [ -z "$skill" ]; then
   # Say so where the user can see it. A silent exit here would look the same
   # as the rules being applied.

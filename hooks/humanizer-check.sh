@@ -5,9 +5,10 @@
 # Claude. Does nothing if the skill isn't synced here.
 set -u
 input=$(cat)
-check=$(ls "$HOME"/.claude/skills/synced/*/humanizer/scripts/check.py 2>/dev/null | head -n1)
-[ -n "$check" ] || exit 0
 here=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+dir=$("$here/humanizer-dir.sh")
+check=${dir:+$dir/scripts/check.py}
+[ -f "$check" ] || exit 0
 
 only=()
 hint="A dash inside a verbatim quote of someone else's words can stay: say so and move on."

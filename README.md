@@ -4,7 +4,7 @@ My Claude Code environment, exported by [belay](https://github.com/cwaku/belay)'
 
 ## What's here
 
-- **`plugins.json`** — enabled plugins and the marketplaces they come from. The workflow-paired trio (`superpowers`, `claude-mem`, `code-review`) is what the kit's importer marks as recommended; the rest are my taste.
+- **`plugins.json`** — enabled plugins and the marketplaces they come from. The two that pair with the workflow (`superpowers` and `code-review`) are what the kit's importer marks as recommended; the rest are my taste. `claude-mem` is listed but turned off.
 - **`CLAUDE.md`** — the global standing instruction: route every subagent dispatch through `task-router`, Codex review gates on T1 projects, checkpoints per task wave, 2-cycle review caps.
 - **`hooks/`** and **`hooks.json`**: my own hook scripts from `~/.claude/hooks/` and the `settings.json` entries that run them. The humanizer hooks need the humanizer skill synced on the machine, plus `jq` and `python3`.
 

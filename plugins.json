@@ -13,7 +13,8 @@
     "playwright@claude-plugins-official": true,
     "stitch-build@google-labs-code-stitch-skills": true,
     "stitch-design@google-labs-code-stitch-skills": true,
-    "stitch-utilities@google-labs-code-stitch-skills": true
+    "stitch-utilities@google-labs-code-stitch-skills": true,
+    "longhand@longhand": true
   },
   "extraKnownMarketplaces": {
     "impeccable": {
@@ -26,6 +27,12 @@
       "source": {
         "source": "github",
         "repo": "nextlevelbuilder/ui-ux-pro-max-skill"
+      }
+    },
+    "longhand": {
+      "source": {
+        "source": "github",
+        "repo": "cwaku/longhand"
       }
     }
   }

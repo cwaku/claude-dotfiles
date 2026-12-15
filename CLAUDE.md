@@ -39,4 +39,4 @@ Start with the answer and stop when you are done. Skip the praise for the questi
 
 Leave out "not X but Y" contrasts, one-line dramatic closers, buzzwords (streamlined, leverage, seamless) and press-release tone.
 
-Before any writing task longer than a short reply, read the humanizer skill and follow it.
+Before any writing task longer than a short reply, read the longhand skill and follow it.
